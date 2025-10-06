@@ -1,0 +1,714 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+@media (min-width: 769px) {
+    body {
+        background: #FFFFFF;
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        color: #333;
+        text-align: center;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        padding-top: 80px;
+        /* Adjusted for new header height */
+    }
+
+    .main-content {
+        flex-grow: 1;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* --- START: Bagong Design para sa Header --- */
+    .search-and-filters-wrapper {
+        background-color: #ffffff;
+        position: fixed;
+        width: 100%;
+        height: 80px;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        border-bottom: 1px solid #e5e7eb;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-left: 40px;
+        box-sizing: border-box;
+    }
+
+    .header-left, .header-right {
+        /* flex: 1;     */
+    }
+
+    .header-center {
+        flex: 2;
+        display: flex;
+        justify-content: center;
+    }
+
+    .header-left {
+        display: flex;
+        justify-content: flex-start;
+    }
+
+    .header-right {
+        position: relative;
+        display: flex;
+        width: 580px;
+        justify-content: space-between; 
+    }
+    .inbox_owner_to_client{
+        position: relative;
+        top: 15px;
+        left: 200px;
+        font-size: 17px;
+        font-weight: 500;
+    }
+    .cart_client{
+        position: relative;
+        top: 6px;
+        left: 330px;
+        font-size: 17px;
+        font-weight: 500;
+    }
+
+    .title_kabsueats h2 {
+        font-family: 'Pacifico', cursive;
+        font-size: 28px;
+        font-weight: 500;
+        color: #0b0e13;
+        margin: 0;
+    }
+
+    .search_container {
+        position: absolute;
+        top: 18px;
+        left: 300px;
+        width: 100%;
+        max-width: 480px;
+    }
+
+    .search-icon {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #9ca3af;
+    }
+
+    .search_container form {
+        width: 100%;
+    }
+
+    .search_text {
+        width: 100%;
+        height: 44px;
+        border: 1px solid #d1d5db;
+        border-radius: 50px;
+        padding: 0 20px 0 45px;
+        /* Added left padding for icon */
+        font-size: 15px;
+        color: #111827;
+        background-color: #f9fafb;
+        outline: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search_text:focus {
+        border-color: #E9A420;
+        box-shadow: 0 0 0 2px rgba(233, 164, 32, 0.2);
+    }
+
+    .Home_buttons {
+        position: absolute;
+        top: 28px;
+        left: 890px;
+    }
+
+    .auth_links_Home_About {
+        position: relative;
+        display: flex;
+        gap: 80px;
+        align-items: center;
+        font-weight: 550;
+    }
+
+    .auth_links {
+        position: relative;
+        display: flex;
+        margin-left: 360px;
+        gap: 20px;
+        font-size: 16px;
+        font-weight: 600;
+        align-items: center;
+        transition: color 0.2s ease;
+        text-decoration: none;
+    }
+
+    .auth_link:hover {
+        color: #E9A420;
+    }
+
+    .login_button {
+        background-color: #111827;
+        color: #FFFFFF;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 600;
+        transition: background-color 0.2s ease;
+        text-decoration: none;
+    }
+
+    .login_button:hover {
+        background-color: #374151;
+    }
+
+    /* --- END: Bagong Design para sa Header --- */
+
+
+    /* --- START: Bagong Design para sa Welcome Section --- */
+    .welcome-hero-section {
+        padding: 60px 20px;
+        width: 100%;
+    }
+
+    .hero-title {
+        font-size: 48px;
+        font-weight: 700;
+        color: #111827;
+        margin: 0 0 15px 0;
+    }
+
+    .highlight-food {
+        color: #f59e0b;
+        /* Vibrant Yellow/Orange */
+    }
+
+    .hero-subtitle {
+        font-size: 18px;
+        color: #6b7280;
+        max-width: 600px;
+        margin: 0 auto;
+        font-weight: 400;
+    }
+
+    /* --- END: Bagong Design para sa Welcome Section --- */
+
+
+    /* --- START: Bagong Design para sa Filters --- */
+    .filter_container {
+        display: flex;
+        gap: 60px;
+        margin-bottom: 50px;
+        justify-content: center;
+    }
+
+    .select_wrapper {
+        position: relative;
+    }
+
+    .select_wrapper::after {
+        content: '▼';
+        font-size: 10px;
+        color: #999;
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+    }
+
+    #ratingsFilter, #distanceFilter, #alphabetFilter, #statusFilter {
+        padding-left: 7px;
+    }
+
+    select {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-color: #ffffff;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 14px;
+        height: 30px;
+        width: 140px;
+        font-weight: 500;
+        color: #374151;
+        outline: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    select:hover {
+        border-color: #9ca3af;
+    }
+
+    select:focus {
+        border-color: #E9A420;
+        box-shadow: 0 0 0 2px rgba(233, 164, 32, 0.2);
+    }
+
+    /* --- END: Bagong Design para sa Filters --- */
+
+
+    /* --- PAGE CONTENT & ESTABLISHMENTS (Walang Binago) --- */
+    .pagecontent {
+        display: none;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .pagecontent#Home {
+        display: flex;
+    }
+
+    .nearest_container {
+        max-width: 1360px;
+        width: 100%;
+        padding: 1px 20px;
+        box-sizing: border-box;
+        margin: 0 auto;
+    }
+
+    .nearest_slidescontainer {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+        padding: 0;
+        align-items: stretch;
+    }
+
+    .nearest_box {
+        color: #444;
+        background-color: #FFFFFF;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        height: 100%;
+    }
+
+    .nearest_box:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .food-image {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-bottom: 1px solid #000000;
+        flex-shrink: 0;
+    }
+
+    .food-name {
+        padding: 10px 8px;
+        font-weight: bold;
+        text-align: center;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .mb-0 {
+        font-size: 22px;
+        margin-top: 20px;
+        margin-bottom: 0;
+    }
+
+    /* Iba pang styles (status, amenities, etc.) ay mananatili */
+    .status-indicator {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 65px;
+        height: 20px;
+        padding: 0;
+        border-radius: 12px;
+        font-size: 0.65rem;
+        font-weight: bold;
+        letter-spacing: 0.3px;
+        text-transform: uppercase;
+        background-color: rgba(255, 255, 255, 0.9);
+        border: none;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        position: absolute;
+        z-index: 2;
+    }
+
+    .status-indicator {
+        top: 8px;
+        left: 8px;
+        right: auto;
+        color: #333;
+    }
+
+    .status-indicator .dot {
+        height: 7px;
+        width: 7px;
+        border-radius: 50%;
+        margin-right: 4px;
+        transition: background-color 0.3s ease;
+    }
+
+    .status-indicator.open {
+        background-color: rgba(232, 245, 233, 0.9);
+        border-color: #4CAF50;
+        color: #1B5E20;
+    }
+
+    .status-indicator.open .dot {
+        background-color: #4CAF50;
+        animation: pulse 1s infinite;
+    }
+
+    .status-indicator.closed {
+        background-color: rgba(255, 235, 238, 0.9);
+        border-color: #D32F2F;
+        color: #B71C1C;
+    }
+
+    .status-indicator.closed .dot {
+        background-color: #D32F2F;
+    }
+
+    .category-display {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: auto;
+        padding: 2px 8px;
+        height: 22px;
+        border-radius: 12px;
+        font-size: 0.65rem;
+        font-weight: bold;
+        position: absolute;
+        z-index: 2;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .category-display {
+        top: 8px;
+        right: 8px;
+        background: linear-gradient(to bottom, #f9c233, #e69500);
+    }
+
+    /* --- START: Styles para sa Footer (Nagawa nang visible) --- */
+    .footer_container {
+        width: 100%;
+        /* The bg-gray-100 text-gray-700 py-8 from tailwind is a good start */
+        margin-top: 30px;
+        /* Ensures the footer is pushed to the bottom */
+        padding: 30px 20px;
+        border-top: 1px solid #e5e7eb;
+        background-color: #f9fafb;
+        /* Light grey background */
+        color: #4b5563;
+        /* Darker text */
+        font-size: 14px;
+    }
+
+    .footer-content {
+        max-width: 1360px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .social-links {
+        display: flex;
+        gap: 20px;
+        margin-top: 10px;
+    }
+
+    .social-link {
+        color: #4b5563;
+        font-size: 18px;
+        transition: color 0.2s ease;
+    }
+
+    .social-link:hover {
+        color: #E9A420;
+        /* Highlight color on hover */
+    }
+
+    /* --- END: Styles para sa Footer --- */
+
+    #mapSection {
+        display: none;
+        height: 500px;
+        width: 1320px;
+        transition: all 0.5s ease-in-out;
+        margin-bottom: 40px;
+    }
+
+    #mapSection.active {
+        display: block;
+    }
+
+    #toggleMapBtn {
+        position: absolute;
+        top: 305px;
+        left: 100px;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-color: #ffffff;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        color: #374151;
+        outline: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        padding: 12px 10px 10px 10px;
+        min-width: 150px;
+    }
+
+    #toggleMapBtn:hover {
+        background: #e69500;
+    }
+
+
+    .profile-container {
+        position: relative;
+        display: inline-block;
+        right: 75px;
+    }
+
+    .profile-image {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .profile-image:hover {
+        opacity: 0.8;
+    }
+
+    .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        margin-top: 10px;
+        background-color: white;
+        min-width: 160px;
+        box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+        z-index: 100;
+        border-radius: 5px;
+        overflow: hidden;
+        display: none;
+    }
+
+    .dropdown-menu a {
+        color: black;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        font-size: 14px;
+        transition: background-color 0.15s;
+    }
+
+    .dropdown-menu a:hover {
+        background-color: #f1f1f1;
+    }
+
+    .show {
+        display: block;
+    }
+
+    /* NEW: Modal Styles */
+    .modal {
+        display: none;
+        /* Hidden by default */
+        position: fixed;
+        /* Stay in place */
+        z-index: 200;
+        /* Mataas para nasa ibabaw ng lahat */
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        /* Enable scroll if needed */
+        background-color: rgba(0, 0, 0, 0.4);
+        /* Black w/ opacity */
+    }
+
+    .modal-content {
+        background-color: #fefefe;
+        margin: 10% auto;
+        /* 10% mula sa itaas at center */
+        padding: 20px;
+        border: 1px solid #888;
+        width: 80%;
+        max-width: 500px;
+        /* Mas maliit na modal */
+        border-radius: 8px;
+        position: relative;
+    }
+
+    .close-btn {
+        color: #aaa;
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+    .close-btn:hover,
+    .close-btn:focus {
+        color: black;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .Title_h2 {
+        margin: 0;
+        font-size: 22px;
+        color: #000;
+    }
+
+    .profile-form-group {
+        margin-bottom: 15px;
+    }
+
+    .profile-form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+    .profile-form-group input[type="text"],
+    .profile-form-group input[type="file"] {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+
+    .profile-form-group img {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 20px;
+        margin-top: 20px;
+        margin-left: 150px;
+    }
+
+    .profile-form-submit {
+        background-color: #ff2f00;
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    .profile-form-submit:hover {
+        background-color: #e64a2b;
+    }
+/* =================================================================================== */
+    /* Para sa Cart Icon sa Header - kabsueats_desktopview.css */
+    .cart-icon-wrapper {
+        position: relative;
+        color: var(--color-primary);
+        /* Palitan ng kulay mo */
+        font-size: 1.5rem;
+        padding: 0 10px;
+        margin-right: 15px;
+        /* Para lumayo sa profile pic */
+    }
+
+    .cart-badge {
+        position: absolute;
+        top: -5px;
+        right: 0px;
+        background-color: red;
+        color: white;
+        border-radius: 50%;
+        padding: 2px 6px;
+        font-size: 0.7rem;
+        font-weight: bold;
+        min-width: 20px;
+        text-align: center;
+        line-height: 1;
+    }
+
+    /* Flash animation for update */
+    .cart-badge.updated-flash {
+        animation: flash-grow 0.3s ease-in-out;
+    }
+
+    @keyframes flash-grow {
+        0% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.3);
+            background-color: darkred;
+        }
+
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    /* Para sa Add to Cart Button - establishment_detail.css */
+    .menu-item .item-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 10px;
+    }
+
+    .btn-add-to-cart {
+        background-color: #007bff;
+        /* Primary color */
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: background-color 0.2s;
+        white-space: nowrap;
+        /* Iwasan ang pag-break ng text */
+    }
+
+    .btn-add-to-cart:hover {
+        background-color: #0056b3;
+    }
+
+    .btn-add-to-cart:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+    }
+
+    
+}

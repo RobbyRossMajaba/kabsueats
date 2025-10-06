@@ -1,0 +1,62 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Owner Login - KabsuEats</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{% static 'css/food_establishment_logins.css' %}">
+    <link rel="icon" href="{% static 'images/favicon.ico' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <p class="logo-text">Kabsueats</p>
+
+    <div class="text_container">
+        <div class="welcome-text">
+            <h1 class="title">Enter Your Owner Code</h1>
+        </div>
+
+        <p class="subtext">Please use the unique Access Code provided during registration to log in and manage your establishment.</p>
+        
+        <form method="POST" class="login-form auth-form" action="{% url 'food_establishment_login' %}">
+            {% csrf_token %}
+            <div class="form-field-container">
+                <label for="id_code" style="display: none;">Owner Code</label>
+                <input type="password" name="code" id="id_code" placeholder="Enter your unique code" required class="input"> 
+            </div>
+            
+            <div class="button-container">
+                <button type="submit" class="continue action-btn">
+                    <i class="fas fa-sign-in-alt"></i> Log In
+                </button>
+                
+                <p class="start switch-link">
+                    Don't Have an account? 
+                    <a href="{% url 'validate_invitation_code' %}" class="business-btn">Register Here</a>
+                </p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const messages = document.querySelectorAll('.messages li');
+            messages.forEach(message => {
+                setTimeout(() => {
+                    message.style.opacity = '0';
+                    setTimeout(() => message.remove(), 500);
+                }, 5000);
+            });
+        });
+    </script>
+</body>
+</html>

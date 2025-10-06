@@ -1,0 +1,422 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Business Owner - KabsuEats</title>
+    <link rel="stylesheet" href="{% static 'css/bsownersssss.css' %}">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
+</head>
+<body>
+<div class="container mt-4">
+    <h1>Create Details Establishment</h1>
+
+    {% if messages %}
+        <div class="kabsueats-messages-container">
+            {% for message in messages %}
+                <div class="kabsueats-message kabsueats-message-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-group">{{ food_form.name.label_tag }} {{ food_form.name }}</div>
+        <div class="form-group">{{ food_form.address.label_tag }} {{ food_form.address }}</div>
+        <div class="form-group">{{ food_form.status.label_tag }} {{ food_form.status }}</div>
+        <div class="form-group">{{ food_form.image.label_tag }} {{ food_form.image }}</div>
+        <div class="form-group">{{ food_form.access_code.label_tag }} {{ food_form.access_code }}</div>
+        <div class="form-group">{{ food_form.category.label_tag }} {{ food_form.category }}</div>
+        <div class="form-group">{{ food_form.payment_methods.label_tag }} {{ food_form.payment_methods }}<i style="font-size: 11px;">Separated by commas , if there are multiple options.</i></div>
+
+        <div class="amenities">
+            {{ food_form.amenities.label_tag }}
+            {% for amenity in food_form.amenities %}
+                <div class="label_amenities">
+                    <label for="{{ amenity.id_for_label }}">{{ amenity }}</label>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            <label for="map">Pin Location of Establishment</label>
+            <div class="location-controls">
+                <button type="button" id="useMyLocationBtn" class="btn btn-primary btn-sm">📍 Use My Current Location</button>
+                <button type="button" id="focusCvsuBtn" class="btn btn-info btn-sm">🏫 Focus on CvSU Bacoor</button>
+                <button type="button" id="clearMarkerBtn" class="btn btn-warning btn-sm">❌ Clear Marker</button>
+            </div>
+            <div class="map-container">
+                <div id="map"></div>
+                <!-- <div class="coordinates-display" id="coordinates-display">Lat: 0, Lng: 0</div> -->
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Create Food Establishment</button>
+    </form>
+
+    <div id="customMessageBox" class="custom-message-box"></div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+<script>
+    // Exact coordinates for CvSU Bacoor Campus and defined radius
+    const cvsuBacoorLat = 14.412768522064322;
+    const cvsuBacoorLng = 120.98134883315522;
+    const defaultZoom = 17; // This zoom level closely matches the 200m scale
+    const cvsuCampusRadius = 500; 
+
+    // Initialize map
+    const map = L.map('map', {
+        center: [cvsuBacoorLat, cvsuBacoorLng],
+        zoom: defaultZoom,
+        zoomControl: false // Disable default zoom control to use custom one
+    });
+
+    // Add zoom control to top right
+    L.control.zoom({
+        position: 'topright'
+    }).addTo(map);
+
+    // Define Google Maps tile layers for different map types
+    const googleHybrid = L.tileLayer('http://{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+        attribution: 'Map data &copy; Google'
+    });
+
+    const googleTerrain = L.tileLayer('http://{s}.google.com/vt/lyrs=p&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+        attribution: 'Map data &copy; Google'
+    });
+
+    // Base maps object for the layer control
+    const baseLayers = {
+        "Terrain": googleTerrain, // Set Terrain as default
+        "Hybrid": googleHybrid // Hybrid is now an option
+    };
+
+    // Add the default layer (Google Terrain) to the map
+    googleTerrain.addTo(map);
+
+    // Add the layer control to the map (top right, above zoom control)
+    L.control.layers(baseLayers, null, {
+        position: 'topright' // Position layer control to top right
+    }).addTo(map);
+
+    // Custom icons for different markers
+    const cvsuPermanentIcon = L.icon({ // Icon specifically for CvSU
+        iconUrl: 'https://cdn-icons-png.flaticon.com/512/2921/2921935.png', // A professional green school building icon for CvSU
+        iconSize: [45, 45],
+        iconAnchor: [22, 45],
+        popupAnchor: [0, -40]
+    });
+
+    const userIcon = L.icon({ // New icon for user's current location
+        iconUrl: 'https://cdn-icons-png.flaticon.com/512/3655/3655977.png', // A different green school building icon for user's location
+        iconSize: [36, 36],
+        iconAnchor: [18, 36],
+        popupAnchor: [0, -30]
+    });
+
+    const establishmentIcon = L.icon({
+        iconUrl: 'https://cdn-icons-png.flaticon.com/512/2776/2776067.png', // Reusing for consistency, or pick a food-related one
+        iconSize: [36, 36],
+        iconAnchor: [18, 36],
+        popupAnchor: [0, -30]
+    });
+
+    // Add CvSU Bacoor marker with exact location
+    const cvsuMarker = L.marker([cvsuBacoorLat, cvsuBacoorLng], {
+        icon: cvsuPermanentIcon, // Use the distinct icon for CvSU
+        title: "Cavite State University - Bacoor Campus"
+    }).addTo(map);
+
+    cvsuMarker.bindPopup(`
+        <b>CVSU Bacoor Campus:</b><br> Lat: ${cvsuBacoorLat.toFixed(6)}, Lng: ${cvsuBacoorLng.toFixed(6)}<br>
+        <small>Official location of CvSU Bacoor</small>
+    `).openPopup();
+
+    // Add 200m radius circle around CvSU campus
+    const cvsuRadiusCircle = L.circle([cvsuBacoorLat, cvsuBacoorLng], {
+        radius: cvsuCampusRadius, // Radius in meters
+        color: 'red', // Border color
+        fillColor: '#f03', // Fill color
+        fillOpacity: 0.2, // Fill opacity
+        weight: 1 // Border weight
+    }).addTo(map);
+
+    // Add search control using Nominatim geocoder
+    const geocoder = L.Control.Geocoder.nominatim();
+    const searchControl = L.Control.geocoder({
+        position: 'topleft', // Position search bar to top left
+        geocoder: geocoder,
+        defaultMarkGeocode: false,
+        collapsed: false,
+        placeholder: 'Search for locations...',
+        errorMessage: 'Location not found.',
+        suggestUrl: 'https://nominatim.openstreetmap.org/search?format=json&q={s}&limit=5' // Enable suggestions
+    }).addTo(map);
+
+
+    // Handle search result (markgeocode event)
+    searchControl.on('markgeocode', function(e) {
+        const bbox = e.geocode.bbox;
+        const poly = L.polygon([
+            bbox.getSouthEast(),
+            bbox.getNorthEast(),
+            bbox.getNorthWest(),
+            bbox.getSouthWest()
+        ]);
+
+        map.fitBounds(poly.getBounds());
+
+        // Check if the searched location is within the radius
+        const clickedLatLng = L.latLng(e.geocode.center.lat, e.geocode.center.lng);
+        if (cvsuRadiusCircle.getLatLng().distanceTo(clickedLatLng) <= cvsuCampusRadius) {
+            if (marker) {
+                marker.setLatLng(e.geocode.center);
+            } else {
+                marker = L.marker(e.geocode.center, {
+                    draggable: true,
+                    icon: establishmentIcon
+                }).addTo(map);
+                marker.on('dragend', updateCoordinatesFromMarker);
+            }
+            updateCoordinates(e.geocode.center.lat, e.geocode.center.lng);
+        } else {
+            // Show warning if outside radius
+            showCustomMessage("Marker cannot be placed outside the CvSU campus radius.", "error");
+        }
+    });
+
+
+    let marker; // Global variable for the single establishment marker
+    let watchId = null; // For geolocation watch (not currently used for watch, but kept for consistency)
+    let accuracyCircle; // For displaying geolocation accuracy
+    let messageTimeoutId; // Variable to hold the timeout ID for custom message box
+
+      // Function to show custom message box
+    function showCustomMessage(message, type = 'error') {
+        const messageBox = document.getElementById('customMessageBox');
+
+        // Clear any existing timeout to ensure the message appears immediately
+        if (messageTimeoutId) {
+            clearTimeout(messageTimeoutId);
+        }
+
+        messageBox.textContent = message;
+        messageBox.className = `custom-message-box show`; // Reset classes and add 'show'
+        if (type === 'success') {
+            messageBox.style.backgroundColor = '#d4edda'; // Light green for success
+            messageBox.style.color = '#155724'; // Dark green text
+        } else { // default to error
+            messageBox.style.backgroundColor = '#f8d7da'; // Light red for error
+            messageBox.style.color = '#721c24'; // Dark red text
+        }
+
+        // Set new timeout for hiding the message (changed from 500ms to 3000ms)
+        messageTimeoutId = setTimeout(() => {
+            messageBox.classList.remove('show');
+            setTimeout(() => {
+                messageBox.style.display = 'none'; // Hide after fade out
+                messageTimeoutId = null; // Clear the timeout ID once hidden
+            }, 500); // Wait for fade out transition (0.5s)
+        }, 3000); // Message visible for 3 seconds (changed from 500ms)
+    }
+    // Function to update coordinates in the form fields and display text
+    function updateCoordinates(lat, lng) {
+        document.getElementById("id_latitude").value = lat;
+        document.getElementById("id_longitude").value = lng;
+        document.getElementById("coordinates-display").textContent =
+            `Lat: ${lat.toFixed(6)}, Lng: ${lng.toFixed(6)}`;
+    }
+
+    // Function to update coordinates when marker is dragged
+    function updateCoordinatesFromMarker() {
+        const pos = marker.getLatLng();
+        // Check if the dragged marker is within the radius
+        if (cvsuRadiusCircle.getLatLng().distanceTo(pos) <= cvsuCampusRadius) {
+            updateCoordinates(pos.lat, pos.lng);
+        } else {
+            // Show warning and revert marker position if outside radius
+            showCustomMessage("Marker cannot be moved outside the CvSU campus radius.", "error");
+            if (document.getElementById("id_latitude").value && document.getElementById("id_longitude").value) {
+                const prevLat = parseFloat(document.getElementById("id_latitude").value);
+                const prevLng = parseFloat(document.getElementById("id_longitude").value);
+                marker.setLatLng([prevLat, prevLng]); // Revert to last valid position
+            } else {
+                // If no previous valid position, remove marker
+                if (marker) {
+                    map.removeLayer(marker);
+                    marker = null;
+                }
+            }
+        }
+    }
+
+    // Function to place or move marker based on click or user location
+    function placeMarker(latlng, isUserLocation = false) {
+        // Check if the clicked/provided location is within the radius
+        if (cvsuRadiusCircle.getLatLng().distanceTo(latlng) <= cvsuCampusRadius) {
+            if (marker) {
+                marker.setLatLng(latlng);
+                marker.setIcon(isUserLocation ? userIcon : establishmentIcon);
+            } else {
+                const icon = isUserLocation ? userIcon : establishmentIcon;
+                marker = L.marker(latlng, {
+                    draggable: true,
+                    icon: icon,
+                    autoPan: true
+                }).addTo(map);
+
+                marker.on('dragend', function() {
+                    updateCoordinatesFromMarker();
+                    // After drag, if it's no longer user location, set to establishment icon
+                    if (!isUserLocation) {
+                        marker.setIcon(establishmentIcon);
+                    }
+                });
+            }
+            updateCoordinates(latlng.lat, latlng.lng);
+            map.panTo(latlng);
+        } else {
+            // Only show error for direct map clicks, not for 'Use My Location' button which has its own handling
+            if (!isUserLocation) {
+                showCustomMessage("Marker cannot be placed outside the CvSU campus radius.", "error");
+            }
+        }
+    }
+
+    // Map click event to place marker
+    map.on('click', function(e) {
+        // Check if the clicked location is within the radius
+        if (cvsuRadiusCircle.getLatLng().distanceTo(e.latlng) <= cvsuCampusRadius) {
+            placeMarker(e.latlng);
+        } else {
+            // Show warning for every click outside the radius
+            showCustomMessage("Marker cannot be placed outside the CvSU campus radius.", "error");
+        }
+    });
+    // Function to handle successful geolocation
+    function handleLocationSuccess(position) {
+        const lat = position.coords.latitude;
+        const lng = position.coords.longitude;
+        const accuracy = position.coords.accuracy;
+
+        const loc = { lat, lng };
+
+        // Check if user's current location is within the radius
+        if (cvsuRadiusCircle.getLatLng().distanceTo(loc) <= cvsuCampusRadius) {
+            map.setView(loc, defaultZoom); // Use defaultZoom for current location
+            placeMarker(loc, true); // Mark as user location for icon choice
+            showCustomMessage("📍 Location found successfully!", "success");
+
+            // Add/update accuracy circle
+            if (accuracyCircle) {
+                map.removeLayer(accuracyCircle);
+            }
+            accuracyCircle = L.circle(loc, {
+                radius: accuracy,
+                color: '#136AEC',
+                fillColor: '#136AEC',
+                fillOpacity: 0.15,
+                weight: 1
+            }).addTo(map);
+        } else {
+            // Show specific warning if user's location is outside radius
+            showCustomMessage("Your current location is outside the CvSU campus radius. Marker not placed.", "error");
+        }
+    }
+
+    // Function to handle geolocation error
+    function handleLocationError(error) {
+        console.warn("Location error:", error.message);
+        let errorMessage = "⚠️ Could not access your location. ";
+        switch (error.code) {
+            case error.PERMISSION_DENIED:
+                errorMessage += "Please allow location access in your browser settings.";
+                break;
+            case error.POSITION_UNAVAILABLE:
+                errorMessage += "Location information is unavailable.";
+                break;
+            case error.TIMEOUT:
+                errorMessage += "The request to get user location timed out.";
+                break;
+            case error.UNKNOWN_ERROR:
+                errorMessage += "An unknown error occurred.";
+                break;
+        }
+        showCustomMessage(errorMessage, "error");
+    }
+
+    // Event listener for "Use My Location" button
+    document.getElementById("useMyLocationBtn").addEventListener("click", () => {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                handleLocationSuccess,
+                handleLocationError,
+                {
+                    enableHighAccuracy: true,
+                    timeout: 10000, // 10 seconds
+                    maximumAge: 0 // No cached position
+                }
+            );
+        } else {
+            showCustomMessage("Geolocation is not supported by your browser.", "error");
+        }
+    });
+
+    // Event listener for "Focus on CvSU" button
+    document.getElementById("focusCvsuBtn").addEventListener("click", () => {
+        // Set view to the exact CvSU Bacoor coordinates
+        map.setView([cvsuBacoorLat, cvsuBacoorLng], defaultZoom);
+    });
+
+    // Event listener for "Clear Marker" button
+    document.getElementById("clearMarkerBtn").addEventListener("click", () => {
+        if (marker) {
+            map.removeLayer(marker);
+            marker = null;
+            document.getElementById("id_latitude").value = '';
+            document.getElementById("id_longitude").value = '';
+            document.getElementById("coordinates-display").textContent = 'Lat: 0, Lng: 0';
+        }
+        if (accuracyCircle) {
+            map.removeLayer(accuracyCircle);
+            accuracyCircle = null;
+        }
+    });
+
+    // Check for existing coordinates in form on page load
+    const existingLat = parseFloat(document.getElementById("id_latitude").value);
+    const existingLng = parseFloat(document.getElementById("id_longitude").value);
+
+    if (existingLat && existingLng) {
+        const pos = { lat: existingLat, lng: existingLng };
+        map.setView(pos, defaultZoom);
+        // Only place the marker if the existing coordinates are within the radius
+        if (cvsuRadiusCircle.getLatLng().distanceTo(pos) <= cvsuCampusRadius) {
+            placeMarker(pos);
+        } else {
+            // Clear existing invalid coordinates and show warning
+            showCustomMessage("Existing marker location is outside the CvSU campus radius and has been cleared.", "error");
+            document.getElementById("id_latitude").value = '';
+            document.getElementById("id_longitude").value = '';
+            document.getElementById("coordinates-display").textContent = 'Lat: 0, Lng: 0';
+        }
+    }
+    
+    // Add scale control to the map
+    L.control.scale({
+        position: 'bottomleft',
+        imperial: false
+    }).addTo(map);
+</script>
+</body>
+</html>

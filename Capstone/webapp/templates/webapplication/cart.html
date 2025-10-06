@@ -1,0 +1,79 @@
+{% extends "webapplication/kabsueats.html" %}
+{% load static %}
+{% load custom_filters %}
+{% load static custom_filters webapp_filters %}
+
+{% block title %}Cart & Checkout - KabsuEats{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/cart_page.css' %}" />
+{% endblock %}
+
+{% block content %}
+    
+    <div id="cart-page-container">
+        <h1>Your Kabsueats Cart</h1>
+        
+        {% if cart_items %}
+            
+            <div class="cart-establishment-info">
+                <h2>Ordering from: {{ cart.establishment.name }}</h2>
+            </div>
+            
+            <div class="cart-items-list">
+                {% for item in cart_items %}
+                    <div class="cart-item">
+                        <span class="item-name">{{ item.menu_item.name }}</span>
+                        <span class="item-quantity">Qty: {{ item.quantity }}</span>
+                        <span class="item-price">₱ {{ item.menu_item.price|floatformat:2 }}</span>
+                        <span class="item-subtotal">Total: ₱ {{ item.total_price|floatformat:2 }}</span>
+                        </div>
+                {% endfor %}
+            </div>
+
+            <div class="cart-summary">
+                {% with total_amount=cart_items|get_cart_total %}
+                    <div class="summary-line total-line">
+                        <strong>Subtotal:</strong> 
+                        <span class="total-amount">₱ {{ total_amount|floatformat:2 }}</span>
+                    </div>
+                    
+                    <div class="summary-line">
+                        <strong>Delivery Fee:</strong> 
+                        <span class="delivery-fee">₱ 50.00</span>
+                    </div>
+                    
+                    {% with grand_total=total_amount|add:50 %}
+                        <div class="summary-line grand-total-line">
+                            <strong>Grand Total:</strong> 
+                            <span class="grand-total-amount">₱ {{ grand_total|floatformat:2 }}</span>
+                        </div>
+
+                        <button 
+                            id="paymongoCheckoutBtn" 
+                            class="btn-checkout-gcash" 
+                            onclick="proceedToCheckout(this)">
+                            <i class="fas fa-money-check-alt"></i> Pay with GCash (via PayMongo)
+                        </button>
+                    {% endwith %}
+                {% endwith %}
+            </div>
+
+        {% else %}
+            <div class="empty-cart-message">
+                <p>Your cart is empty. Start ordering!</p>
+                <a href="{% url 'kabsueats_home' %}" class="btn-back-to-home">Browse Establishments</a>
+            </div>
+        {% endif %}
+
+    </div>
+    
+{% endblock %}
+
+{% block extra_js %}
+    <script>
+        // Tiyakin na ang PayMongo Checkout URL ay na-define sa kabsueats.html o dito
+        const PAYMONGO_CHECKOUT_URL = "{% url 'paymongo_checkout' %}"; 
+    </script>
+    <script src="{% static 'js/cart.js' %}"></script>
+{% endblock %}

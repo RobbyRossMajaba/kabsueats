@@ -1,0 +1,789 @@
+/*===============================================*/
+/* DESKTOP STYLES ONLY (Min-width: 1025px)       */
+/* (LAHAT ng styles ay nasa loob ng query na ito)*/
+/*===============================================*/
+@media (min-width: 1025px) {
+
+    /* Font Import (Kailangan sa loob ng desktop block) */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+
+    /* Container para sa buong details page */
+    #food-details-page {
+        width: 100%;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 20px;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    /* CSS para sa messages na nandito na sa original */
+    .messages {
+        list-style: none;
+        padding: 0;
+        margin: 1rem 0;
+    }
+
+    .messages .alert {
+        margin-bottom: 0.5rem;
+    }
+
+    /* Siguraduhin na ang hidden-message ay talagang nakatago sa simula */
+    .hidden-message {
+        display: none;
+    }
+
+    /* ================== HERO SECTION ================== */
+    .establishment-hero {
+        position: relative;
+        height: 450px;
+        background-size: cover;
+        background-position: center;
+        color: white;
+        margin-bottom: 30px;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.1));
+        display: flex;
+        align-items: flex-end;
+        padding: 40px;
+    }
+
+    .hero-content h1 {
+        font-size: 3.5em;
+        font-weight: 800;
+        margin-bottom: 8px;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 1);
+    }
+
+    /* ================== RATING DISPLAY ================== */
+    .average-rating-display {
+        display: flex;
+        align-items: center;
+        margin-top: 5px;
+    }
+
+    .rating-number {
+        font-size: 1.4em;
+        font-weight: 700;
+        margin-right: 15px;
+        color: #ffc107;
+    }
+
+    .review-count-text {
+        font-size: 1.4em;
+        margin-left: 10px;
+        opacity: 0.9;
+    }
+
+    .star-rating-main {
+        display: inline-block;
+    }
+
+    .star-rating-main .fas.fa-star.filled {
+        color: gold;
+        margin-right: 2px;
+        font-size: 1.4em;
+    }
+
+    .star-rating-main .far.fa-star {
+        color: rgba(255, 255, 255, 0.5);
+        margin-right: 2px;
+        font-size: 1.2em;
+    }
+    .message_owner{
+        position: absolute;
+        top: 398px;
+        right: 35px;
+        font-size: 20px;
+    }
+
+    /* ================== MAIN CONTENT LAYOUT ================== */
+    .details-container {
+        display: flex;
+        gap: 30px;
+    }
+
+    .details-left {
+        /* Pantay na lapad (50%) */
+        flex: 1;
+    }
+
+    .details-right {
+        /* Pantay na lapad (50%) */
+        flex: 1;
+    }
+
+    /* Card Sections */
+    .section-card {
+        background-color: white;
+        padding: 30px;
+        margin-bottom: 30px;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .section-card h2 {
+        font-size: 1.6em;
+        font-weight: 700;
+        color: #333;
+        border-bottom: 2px solid #000000;
+        padding-bottom: 1px;
+        margin-bottom: 40px;
+        display: inline-block;
+    }
+
+    /* Contact and Location Section */
+    .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .contact-location p {
+        margin: 0;
+        font-size: 1em;
+        line-height: 1.4;
+        padding: 10px;
+        border: 1px solid #f0f0f0;
+        border-radius: 6px;
+        background-color: #f7f7f7;
+    }
+
+    .contact-location strong {
+        color: #000;
+    }
+
+    .contact-location i {
+        color: #ff5733;
+        width: 25px;
+        text-align: center;
+        font-size: 1.1em;
+    }
+
+    .status-open {
+        color: #28a745;
+        font-weight: 700;
+    }
+
+    .status-closed {
+        color: #dc3545;
+        font-weight: 700;
+    }
+
+    /* Amenities Section */
+    .amenities-list {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .amenities-list li {
+        background-color: #e6ffed;
+        color: #1a5632;
+        padding: 10px 15px;
+        border-radius: 25px;
+        font-size: 0.95em;
+        font-weight: 500;
+        border: 1px solid #b7e3c3;
+        transition: background-color 0.2s;
+    }
+
+    .amenities-list li i {
+        color: #0d944c;
+        margin-right: 8px;
+    }
+
+    /* ================================================================= */
+    /* MENU FILTERS AND SEARCH STYLES (Uniform Look)                     */
+    /* ================================================================= */
+    .menu-controls {
+        display: flex;
+        flex-wrap: nowrap;
+        /* Tiyakin na hindi magbe-break sa Desktop */
+        gap: 15px;
+        margin-top: 25px;
+        margin-bottom: 60px;
+        align-items: center;
+    }
+
+    .menu-search-bar {
+        flex-grow: 1;
+        position: relative;
+        max-width: 300px;
+    }
+
+    .menu-search-bar input {
+        width: 100%;
+        height: 40px;
+        padding: 10px 10px 10px 40px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        font-size: 1em;
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .menu-search-bar input:focus {
+        border-color: #ff5733;
+        box-shadow: 0 0 5px rgba(255, 87, 51, 0.3);
+        outline: none;
+    }
+
+    .menu-search-bar i {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #999;
+    }
+
+    .menu-filters-group {
+        display: flex;
+        gap: 10px;
+        flex-shrink: 0;
+    }
+
+    .menu-filters-group select {
+        padding: 5px 5px;
+        height: 35px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        background-color: white;
+        font-size: 1em;
+        cursor: pointer;
+        transition: all 0.2s;
+        white-space: nowrap;
+        min-width: 150px;
+        font-weight: 600;
+
+        /* Custom arrow setup */
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%20viewBox%3D%220%200%20292.4%20292.4%22%3E%3Cpath%20fill%3D%22%23333333%22%20d%3D%22M287%20117.8L146.2%20258.6L5.4%20117.8z%22%2F%3E%3C%2Fsvg%3E');
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        background-size: 10px;
+        padding-right: 30px;
+    }
+
+    .menu-filters-group select:hover {
+        border-color: #ff5733;
+        box-shadow: 0 0 5px rgba(255, 87, 51, 0.2);
+    }
+
+
+    /* Toggle button para sa Best Seller Filter */
+    #bestSellerFilter {
+        padding: 5px 17px;
+        height: 35px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        background-color: white;
+        font-size: 1em;
+        cursor: pointer;
+        transition: background-color 0.2s, border-color 0.2s;
+        white-space: nowrap;
+        font-weight: 600;
+    }
+
+    #bestSellerFilter.active {
+        background-color: #ff5733;
+        color: white;
+        border-color: #ff5733;
+    }
+
+    /* ========================================================================================= */
+
+
+    /* Menu Section */
+    .menu-list {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .menu-item {
+        display: flex;
+        align-items: flex-start;
+        padding-bottom: 20px;
+        border-bottom: 1px dashed #eee;
+    }
+
+    .menu-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    /* Eto para ma-hide ang items na walang match sa search/filter */
+    .menu-item.hidden-by-filter {
+        display: none;
+    }
+
+    /* Mensahe kapag walang menu item na nahanap */
+    #noMenuItemsFound {
+        text-align: center;
+        padding: 20px;
+        color: #999;
+        font-size: 1.1em;
+        display: none;
+    }
+
+
+    .menu-item-image {
+        width: 90px;
+        height: 90px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-right: 15px;
+        flex-shrink: 0;
+        border: 3px solid #f0f0f0;
+    }
+
+    .menu-info {
+        flex-grow: 1;
+    }
+
+    .menu-header-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 5px;
+    }
+
+    .menu-info h3 {
+        font-size: 1.2em;
+        margin: 0;
+        font-weight: 700;
+        color: #333;
+    }
+
+    .menu-price {
+        font-weight: bold;
+        color: #ff5733;
+        font-size: 1.1em;
+        margin: 0;
+    }
+
+    .badge-top-seller {
+        display: inline-block;
+        background-color: #fff3cd;
+        color: #856404;
+        font-size: 0.75em;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-weight: 700;
+        margin-bottom: 5px;
+        border: 1px solid #ffeeba;
+    }
+
+    .menu-description {
+        font-size: 0.9em;
+        color: #666;
+        margin: 5px 0 0 0;
+    }
+
+    /* ================== REVIEW SECTION (Iba pang elements) ================== */
+    .btn-review {
+        margin-top: 10px;
+        background-color: transparent;
+        color: rgb(0, 0, 0);
+        padding: 12px 20px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 1.05em;
+        font-weight: 600;
+        transition: background-color 0.3s, transform 0.2s;
+        box-shadow: 1px 1px 1px 1px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-review:hover {
+        background-color: #b7b4b3;
+        transform: translateY(-1px);
+    }
+
+    .review-login-prompt a {
+        color: #b52606;
+        font-weight: 600;
+    }
+
+    .all-reviews-list {
+        margin-top: 15px;
+    }
+
+    .review-item {
+        border: 1px solid #e0e0e0;
+        padding: 18px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        background-color: #fcfcfc;
+        box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Sariling review highlight */
+    .review-item.user-highlight {
+        border: 2px solid #007bff;
+        background-color: #e6f0ff;
+        box-shadow: 0 2px 10px rgba(0, 123, 255, 0.2);
+    }
+
+    .review-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 12px;
+        position: relative;
+    }
+
+    .review-user-pic {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 12px;
+        border: 2px solid #ff5733;
+    }
+
+    .review-item.user-highlight .review-user-pic {
+        border-color: #007bff;
+    }
+
+    .review-user-info {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .review-username {
+        font-weight: 700;
+        font-size: 1em;
+        color: #333;
+        display: flex;
+        align-items: center;
+    }
+
+    /* Estilo para sa (You) badge sa sariling review */
+    .badge-user-review {
+        background-color: #007bff;
+        color: white;
+        font-size: 0.7em;
+        font-weight: 600;
+        padding: 2px 6px;
+        border-radius: 4px;
+        margin-left: 8px;
+    }
+
+    .review-stars i {
+        color: gold;
+        font-size: 1em;
+    }
+
+    .review-date {
+        font-size: 0.8em;
+        color: #999;
+    }
+
+    .review-comment {
+        font-size: 0.95em;
+        margin: 0;
+        color: #444;
+    }
+
+    .review-actions {
+        position: absolute;
+        right: 0;
+        top: 5px;
+    }
+
+    .review-actions i {
+        cursor: pointer;
+        margin-left: 10px;
+        color: #999;
+        transition: color 0.2s;
+        font-size: 1.1em;
+    }
+
+    .review-actions i:hover {
+        color: #ff5733;
+    }
+
+    /* --- LOAD MORE BUTTON STYLE (Hidden na) --- */
+    .btn-load-more {
+        display: none;
+        width: 100%;
+        padding: 10px;
+        margin-top: 15px;
+        background-color: #f0f0f0;
+        color: #ff5733;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+    .btn-load-more:hover {
+        background-color: #ff5733;
+        color: white;
+    }
+
+    /*===============================================*/
+    /* SCROLLABLE CONTAINERS & FILTER STYLES         */
+    /*===============================================*/
+
+    /* 1. Review List Wrapper: Naglilimita sa taas at nagpapascroll */
+    .all-reviews-list-wrapper {
+        max-height: 400px;
+        overflow-y: auto;
+        padding-right: 15px;
+        margin-top: 10px;
+    }
+
+    /* 2. Menu List Wrapper: Naglilimita sa taas at nagpapascroll */
+    .menu-list-wrapper {
+        max-height: 500px;
+        overflow-y: auto;
+        padding-right: 15px;
+    }
+
+    /* 3. Review Filters */
+    .review-filters {
+        margin-bottom: 15px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .btn-review-filter {
+        background-color: #f7f7f7;
+        border: 1px solid #ced4da;
+        color: #495057;
+        padding: 5px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-size: 0.85em;
+        font-weight: 600;
+        flex-shrink: 0;
+    }
+
+    .btn-review-filter:hover {
+        background-color: #e9ecef;
+    }
+
+    /* Active filter style */
+    .btn-review-filter.active {
+        background-color: #ff5733;
+        color: white;
+        border-color: #ff5733;
+        box-shadow: 0 2px 5px rgba(255, 87, 51, 0.3);
+    }
+
+    /* Pangkulay sa button icons */
+    .review-filters button[data-filter="good"] i {
+        color: gold;
+    }
+
+    .review-filters button[data-filter="bad"] i {
+        color: #dc3545;
+    }
+
+    /* Tiyakin na nakatago ang No Filtered Reviews message sa simula */
+    #noFilteredReviews {
+        margin-top: 20px;
+        text-align: center;
+        color: #999;
+    }
+
+
+    /* ================== MODAL STYLES (Review Form) ================== */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-content {
+        background-color: #fefefe;
+        margin: 10% auto;
+        padding: 30px;
+        border: none;
+        width: 90%;
+        max-width: 450px;
+        border-radius: 10px;
+        position: relative;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .close-btn {
+        color: #aaa;
+        float: right;
+        font-size: 30px;
+        font-weight: bold;
+        line-height: 1;
+        transition: color 0.2s;
+    }
+
+    .close-btn:hover,
+    .close-btn:focus {
+        color: #ff5733;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .modal-content h2 {
+        color: #ff5733;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+    }
+
+    .modal-stars-container {
+        font-size: 2.2em;
+        cursor: pointer;
+        margin: 15px 0 25px 0;
+    }
+
+    .modal-stars-container i {
+        color: #ccc;
+        transition: color 0.15s, transform 0.15s;
+    }
+
+    .modal-stars-container i.fas.filled {
+        color: gold;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 700;
+        color: #555;
+    }
+
+    .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        box-sizing: border-box;
+        resize: vertical;
+        font-size: 1em;
+    }
+
+    .btn-submit-review {
+        width: 100%;
+        background-color: #28a745;
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 1.1em;
+        font-weight: 600;
+        transition: background-color 0.3s;
+    }
+
+    .btn-submit-review:hover {
+        background-color: #1e8734;
+    }
+
+    
+    /* Para sa Cart Icon sa Header - kabsueats_desktopview.css */
+    .cart-icon-wrapper {
+        position: relative;
+        color: var(--color-primary);
+        /* Palitan ng kulay mo */
+        font-size: 1.5rem;
+        padding: 0 10px;
+        margin-right: 15px;
+        /* Para lumayo sa profile pic */
+    }
+
+    .cart-badge {
+        position: absolute;
+        top: -5px;
+        right: 0px;
+        background-color: red;
+        color: white;
+        border-radius: 50%;
+        padding: 2px 6px;
+        font-size: 0.7rem;
+        font-weight: bold;
+        min-width: 20px;
+        text-align: center;
+        line-height: 1;
+    }
+
+    /* Flash animation for update */
+    .cart-badge.updated-flash {
+        animation: flash-grow 0.3s ease-in-out;
+    }
+
+    @keyframes flash-grow {
+        0% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.3);
+            background-color: darkred;
+        }
+
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    /* Para sa Add to Cart Button - establishment_detail.css */
+    .menu-item .item-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 10px;
+    }
+
+    .btn-add-to-cart {
+        background-color: #007bff;
+        /* Primary color */
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: background-color 0.2s;
+        white-space: nowrap;
+        /* Iwasan ang pag-break ng text */
+    }
+
+    .btn-add-to-cart:hover {
+        background-color: #0056b3;
+    }
+
+    .btn-add-to-cart:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+    }
+}
+
+/* END OF DESKTOP-ONLY MEDIA QUERY */

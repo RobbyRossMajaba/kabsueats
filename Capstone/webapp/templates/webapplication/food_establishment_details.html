@@ -1,0 +1,376 @@
+{% extends "webapplication/kabsueats.html" %}
+{% load static %}
+{% load custom_filters %}
+
+{# Establishment Detail Page Code #}
+{% block search_visibility_control %}
+    {# Ino-override ng block na ito ang buong search bar code sa base template #}
+    {% with show_search=False %}
+    {% endwith %}
+    {# Dahil walang HTML na inilagay dito, magiging BLANK ang block content #}
+{% endblock search_visibility_control %}    
+
+{% block title %}{{ establishment.name }} - KabsuEats{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/establishment_detail.css' %}" />    
+{% endblock %}
+
+{% block content %}
+    
+    <div id="food-details-page">
+
+        {# Hero Section na may Malaking Larawan at Teksto #}
+        <header class="establishment-hero" style="background-image: url('{% if establishment.image %}{{ establishment.image.url }}{% else %}{% static 'images/default-bg.jpg' %}{% endif %}');">
+            
+            <div class="hero-overlay">
+                <div class="hero-content">
+                    <h1>{{ establishment.name }}</h1>
+                    
+                    <div class="average-rating-display" id="averageRatingDisplay">
+                        <span class="rating-number">{{ establishment.average_rating|floatformat:1|default:"0.0" }}</span>
+                        <div class="star-rating-main" role="img" aria-label="Average Rating: {{ establishment.average_rating|floatformat:1|default:'0.0' }} out of 5 stars">
+                            {# Loop 1 to 5 for stars. Check if loop counter is less than or equal to the rating #}
+                            {% for i in "12345" %}
+                                {% if forloop.counter <= establishment.average_rating|default:0 %}
+                                    <i class="fas fa-star filled" aria-hidden="true"></i>
+                                {% else %}
+                                    <i class="far fa-star" aria-hidden="true"></i>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <span class="review-count-text">({{ establishment.review_count|default:0 }} Reviews)</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        {# Django Messages Display #}
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                <li{% if message.tags %} class="alert alert-{{ message.tags }}"{% endif %} role="alert">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <div class="details-container">
+            
+            <div class="details-left">
+                
+                {# REVIEW SECTION #}
+                <section class="section-card reviews-section">
+                    <h2>Customer Reviews</h2>
+
+                    <div class="review-filters" role="group" aria-label="Filter Reviews">
+                        <button class="btn-review-filter active" data-filter="all">All Reviews</button>
+                        <button class="btn-review-filter" data-filter="good">Good (4-5 <i class="fas fa-star" aria-hidden="true"></i>)</button>
+                        <button class="btn-review-filter" data-filter="bad">Bad (1-3 <i class="fas fa-star" aria-hidden="true"></i>)</button>
+                    </div>
+
+                    {# Write a Review Button / Prompt #}
+                    {% if user.is_authenticated %}
+                        {% if not user_review %}
+                            <button class="btn-review" id="addReviewBtn" type="button">
+                                <i class="fas fa-star" aria-hidden="true"></i> Write a Review
+                            </button>
+                        {% else %}
+                            <p class="text-muted review-prompt-text">Your review is highlighted below. Click the pencil icon to edit it.</p>
+                        {% endif %}
+                    {% else %}
+                        <p class="text-muted review-login-prompt"><br>Log in to write a review. <a href="{% url 'user_login_register' %}">Log In / Sign Up</a></p>
+                    <br>
+                    {% endif %}
+                    
+                    <div class="all-reviews-list-wrapper">
+                        <div class="all-reviews-list" id="allReviewsList">
+                            {# USER'S REVIEW (Highlighted) #}
+                            {% if user_review %}
+                                {% with review_type=user_review.rating|get_review_type %}
+                                <div class="review-item user-highlight {{ review_type }}" data-review-id="{{ user_review.id }}" data-is-user-review="true" data-rating="{{ user_review.rating }}">
+                                    <div class="review-header">
+                                        <img src="{% if user_review.user.userprofile.profile_picture %}{{ user_review.user.userprofile.profile_picture.url }}{% else %}{% static 'images/placeholder_profile.png' %}{% endif %}" alt="{{ user_review.user.username }}" class="review-user-pic" loading="lazy">
+                                        <div class="review-user-info">
+                                            <span class="review-username">{{ user_review.user.username }} 
+                                                <span class="badge-user-review">(You)</span>
+                                            </span>
+                                            <div class="review-stars">
+                                                {# Check against 1-indexed counter #}
+                                                {% for i in "12345" %}
+                                                    {% if forloop.counter <= user_review.rating %}
+                                                        <i class="fas fa-star filled" aria-hidden="true"></i>
+                                                    {% else %}
+                                                        <i class="far fa-star" aria-hidden="true"></i>
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </div>
+                                            <span class="review-date">{{ user_review.created_at|date:"M d, Y" }}</span>
+                                        </div>
+                                        <div class="review-actions">
+                                            <i class="fas fa-edit edit-review" 
+                                                data-review-id="{{ user_review.id }}" 
+                                                data-rating="{{ user_review.rating }}" 
+                                                data-comment="{{ user_review.comment|default:''|escapejs }}" 
+                                                title="Edit Review" tabindex="0"></i>
+                                            <i class="fas fa-trash-alt delete-review" 
+                                                data-review-id="{{ user_review.id }}" 
+                                                title="Delete Review" tabindex="0"></i>
+                                        </div>
+                                    </div>
+                                    <p class="review-comment">{{ user_review.comment }}</p>
+                                </div>
+                                {% endwith %}
+                            {% endif %}
+
+                            {# OTHER REVIEWS #}
+                            {% for review in reviews %}
+                                {% with review_type=review.rating|get_review_type %}
+                                <div class="review-item {{ review_type }}" data-review-id="{{ review.id }}" data-rating="{{ review.rating }}">
+                                    <div class="review-header">
+                                        <img src="{% if review.user.userprofile.profile_picture %}{{ review.user.userprofile.profile_picture.url }}{% else %}{% static 'images/placeholder_profile.png' %}{% endif %}" alt="{{ review.user.username }}" class="review-user-pic" loading="lazy">
+                                        <div class="review-user-info">
+                                            <span class="review-username">{{ review.user.username }}</span>
+                                            <div class="review-stars">
+                                                {# Check against 1-indexed counter #}
+                                                {% for i in "12345" %}
+                                                    {% if forloop.counter <= review.rating %}
+                                                        <i class="fas fa-star filled" aria-hidden="true"></i>
+                                                    {% else %}
+                                                        <i class="far fa-star" aria-hidden="true"></i>
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </div>
+                                            <span class="review-date">{{ review.created_at|date:"M d, Y" }}</span>
+                                        </div>
+                                    </div>
+                                    <p class="review-comment">{{ review.comment }}</p>
+                                </div>
+                                {% endwith %}
+                            {% empty %}
+                                {% if not user_review %}
+                                    <p class="text-muted" id="noReviewsMessage">Be the first to leave a review!</p>
+                                {% endif %}
+                            {% endfor %}
+                            {# Filter message (Hidden by default, controlled by JS) #}
+                            <p class="text-muted hidden-message" id="noFilteredReviews">No reviews found for this filter.</p>
+                        </div>
+                    </div>
+                    
+                </section>
+                
+                {# LOCATION & CONTACT SECTION #}
+                <section class="section-card contact-location">
+                    <h2>Location & Contact </h2>
+                    <div class="contact-grid">
+                        <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i> <strong>Address:</strong><br> {{ establishment.address|default:"Not Available" }}</p>
+                        <p><i class="fas fa-phone" aria-hidden="true"></i> <strong>Contact No:</strong><br> {{ establishment.contact_number|default:"N/A" }}</p>
+                        <p><i class="fas fa-clock" aria-hidden="true"></i> <strong>Status:</strong><br> <span class="status-{{ establishment.status|lower|default:'closed' }}">{{ establishment.status|default:"Unknown" }}</span></p>
+                        <p><i class="fas fa-money-bill-wave" aria-hidden="true"></i> <strong>Payment:</strong><br> {{ establishment.payment_methods|default:"N/A" }}</p>
+                    </div>
+                </section>
+
+                {# AMENITIES SECTION #}
+                <section class="section-card amenities-section">
+                    <h2>Amenities & Features</h2>
+                    <ul class="amenities-list">
+                        {% for amenity in establishment.amenities.all %}
+                            <li><i class="fas fa-check-circle" aria-hidden="true"></i> {{ amenity.name }}</li>
+                        {% empty %}
+                            <li>No amenities listed.</li>
+                        {% endfor %}
+                    </ul>
+                </section>
+                
+            </div>
+
+            {# REALTIME MENU SECTION #}
+            <div class="details-right">
+                
+                <section class="section-card" id="menu-section">
+                    <h2>Menu</h2>
+
+                    <div class="menu-controls">
+                        <div class="menu-search-bar">
+                            <i class="fas fa-search" aria-hidden="true"></i>
+                            <input type="text" id="menuSearchInput" placeholder="Search menu items..." onkeyup="filterMenuItems()" aria-label="Search menu items"> 
+                        </div>
+                        
+                        <div class="menu-filters-group">
+                            <select id="priceFilter" onchange="filterMenuItems()" aria-label="Sort menu items by price">
+                                <option value="default">Sort by Price</option>
+                                <option value="highest">Highest to Lowest</option>
+                                <option value="lowest">Lowest to Highest</option>
+                            </select>
+                            
+                            <button id="bestSellerFilter" onclick="toggleBestSellerFilter()" type="button" aria-pressed="false">
+                                <i class="fas fa-medal" aria-hidden="true"></i> Best Sellers
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-list-wrapper">
+                        <div class="menu-list" id="menuList" role="list">
+                            {% for item in menu_items %}
+                                {# MAHALAGA: data- attributes para sa JS. Ginawa itong CLICKABLE para sa modal. #}
+                                <div class="menu-item" 
+                                    data-price="{{ item.price|floatformat:2 }}" 
+                                    data-is-top-seller="{% if item.is_top_seller %}true{% else %}false{% endif %}" 
+                                    role="listitem" 
+                                    data-item-id="{{ item.id }}"
+                                    data-item-name="{{ item.name }}"
+                                    data-item-description="{{ item.description|default:'No description provided.'|escapejs }}"
+                                    data-item-image-url="{% if item.image %}{{ item.image.url }}{% else %}{% static 'images/menu_default.png' %}{% endif %}"
+                                    onclick="openItemDetailModal(this)"> 
+
+                                    <img src="{% if item.image %}{{ item.image.url }}{% else %}{% static 'images/menu_default.png' %}{% endif %}" alt="Image of {{ item.name }}" class="menu-item-image" loading="lazy">
+                                    <div class="menu-info">
+                                        {% if item.is_top_seller %}
+                                            <span class="badge-top-seller">TOP SELLER</span>
+                                        {% endif %}
+                                        <div class="menu-header-info">
+                                            <h3 class="menu-name">{{ item.name }}</h3>
+                                            <p class="menu-price">₱{{ item.price|floatformat:2 }}</p>
+                                        </div>
+                                        <p class="menu-description">{{ item.description|default:"No description provided." }}</p>
+                                        
+                                        {# QUICK ADD BUTTON - I-HIDE KUNG HINDI NAKA-LOGIN #}
+                                        <div class="item-actions">
+                                            {% if user.is_authenticated %}
+                                                <button 
+                                                    class="btn-add-to-cart quick-add-btn" 
+                                                    data-item-id="{{ item.id }}"
+                                                    data-item-name="{{ item.name }}"
+                                                    data-item-price="{{ item.price|floatformat:2 }}"
+                                                    
+                                                    onclick="handleQuickAddToCart(this, event)">
+                                                    <i class="fas fa-cart-plus"></i> Add to Cart
+                                                </button>
+                                                <p>ads</p>
+                                            {% else %}
+                                                <a href="{% url 'user_login_register' %}" class="btn-add-to-cart login-prompt-btn">
+                                                    <i class="fas fa-sign-in-alt"></i> Log in to Order
+                                                </a>
+                                            {% endif %}
+                                        </div>
+
+                                    </div>
+                                </div>
+                            {% empty %}
+                                <p class="text-muted">No menu items available yet.</p>
+                            {% endfor %}
+                            <p id="noMenuItemsFound" class="hidden-message">No menu items found matching your filter/search criteria.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        {# Hidden form for Deletion #}
+        <form id="delete-review-form" method="post" style="display: none;">
+            {% csrf_token %}
+        </form>
+    
+        {# Review Modal #}
+        <div id="reviewModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeReviewModal()" aria-label="Close modal">&times;</span>
+                <h2 id="modalTitle">Write a Review</h2>
+                <form id="reviewForm" method="post" action=""> 
+                    {% csrf_token %}
+                    <div class="form-group text-center">
+                        <label>Your Rating:</label>
+                        <div class="modal-stars-container" id="modalStars" role="radiogroup" aria-label="Rating stars">
+                            <i class="far fa-star" data-rating="1" role="radio" aria-checked="false" tabindex="0" aria-label="1 star rating"></i>
+                            <i class="far fa-star" data-rating="2" role="radio" aria-checked="false" tabindex="0" aria-label="2 star rating"></i>
+                            <i class="far fa-star" data-rating="3" role="radio" aria-checked="false" tabindex="0" aria-label="3 star rating"></i>
+                            <i class="far fa-star" data-rating="4" role="radio" aria-checked="false" tabindex="0" aria-label="4 star rating"></i>
+                            <i class="far fa-star" data-rating="5" role="radio" aria-checked="false" tabindex="0" aria-label="5 star rating"></i>
+                        </div>
+                        <input type="hidden" name="rating" id="ratingInput" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="comment">Comment:</label>
+                        <textarea name="comment" id="comment" rows="4" required placeholder="Share your experience..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit-review">Submit Review</button>
+                </form>
+            </div>
+        </div>
+
+        {# Item Detail / Add to Cart Modal (MODIFIED FOR AUTH CHECK) #}
+        <div id="itemDetailModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="itemDetailModalTitle">
+            <div class="modal-content item-detail-modal-content">
+                <span class="close-btn" onclick="closeItemDetailModal()" aria-label="Close modal">&times;</span>
+                <h2 id="itemDetailModalTitle" class="item-name-header">Menu Item Name</h2>
+                
+                <div class="item-details-body">
+                    <img id="modalItemImage" src="" alt="Menu Item Image" class="modal-item-image">
+                    <p id="modalItemDescription" class="modal-item-description">Item description here.</p>
+
+                    {% if user.is_authenticated %}
+                        {# Price, Quantity, and Cart Actions visible only if logged in #}
+                        <p id="modalItemPrice" class="modal-item-price">₱ 0.00</p>
+                        
+                        <div class="quantity-control">
+                            <label for="itemQuantity">Quantity:</label>
+                            <div class="quantity-input-group">
+                                <button type="button" class="btn-quantity-minus" onclick="updateModalQuantity(-1)">-</button>
+                                <input type="number" id="itemQuantity" value="1" min="1" max="100" readonly>
+                                <button type="button" class="btn-quantity-plus" onclick="updateModalQuantity(1)">+</button>
+                            </div>
+                        </div>
+
+                        <div class="modal-actions">
+                            <button class="btn-add-to-cart-modal" onclick="handleModalAddToCart(this)" data-action="add">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                            <button class="btn-buy-now-modal" onclick="handleModalAddToCart(this)" data-action="buy-now">
+                                <i class="fas fa-money-bill-wave"></i> Buy Now (Go to Cart)
+                            </button>
+                        </div>
+                    {% else %}
+                        {# Login prompt for unauthenticated users #}
+                        <p id="modalItemPrice" class="modal-item-price" style="text-align: center;">--</p>
+                        
+                        <p class="text-muted text-center login-prompt-text-modal" style="margin: 20px 0;">
+                            <i class="fas fa-info-circle"></i> Log in or Sign Up to view prices, add to cart, and place an order.
+                        </p>
+                        
+                        <div class="modal-actions">
+                            <a href="{% url 'user_login_register' %}" class="btn-add-to-cart-modal btn-full-width" style="width: 100%;">
+                                <i class="fas fa-sign-in-alt"></i> Log In / Sign Up
+                            </a>
+                        </div>
+                        
+                        {# Hidden quantity control to avoid JS errors on modal open #}
+                        <div class="quantity-control" style="display:none;"> 
+                            <input type="number" id="itemQuantity" value="1" min="1" max="100" readonly>
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <input type="hidden" id="modalItemId" value="">
+            </div>
+        </div>
+    
+{% endblock %}
+
+{% block extra_js %}
+    <script>
+        const ESTABLISHMENT_ID = {{ establishment.id|default:'null' }};
+        const IS_USER_AUTHENTICATED = "{% if user.is_authenticated %}true{% else %}false{% endif %}" === 'true';
+        
+        // URLs para sa Cart at Review Management
+        const BASE_URL_ROOT = "{% url 'food_establishment_details' establishment.id %}";
+        
+        // --- Tiyakin na naka-define ito ---
+        const ADD_TO_CART_URL = "{% url 'add_to_cart' %}"; 
+        const CLEAR_CART_URL = "{% url 'clear_cart' %}"; // KAILANGAN PARA SA ERROR LOGIC
+        const VIEW_CART_URL = "{% url 'view_cart' %}";
+        // **Idinagdag para sa JS redirect**
+        const LOGIN_REGISTER_URL = "{% url 'user_login_register' %}"; 
+    </script>
+    {# Tiyakin na naka-load ang kabsueats.js at establishment_details.js #}
+    <script src="{% static 'js/kabsueats.js' %}"></script>
+    <script src="{% static 'js/establishment_details.js' %}"></script>
+{% endblock %}

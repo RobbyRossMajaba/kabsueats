@@ -1,0 +1,99 @@
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Access Code Settings - Kabsueats</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/owner_dashboard_styless.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+
+    <div id="customMessageBox" class="custom-message-box">
+        {% if messages %}
+            <div class="page-message-container">
+                <ul class="page-messages-list">
+                    {% for message in messages %}
+                        <li class="{{ message.tags }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+    </div>
+
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="{% url 'food_establishment_dashboard' %}" class="navbar-logo-text">
+                Kabsueats
+            </a>
+            <div class="navbar-dropdown">
+                <button class="navbar-dropdown-button">
+                    <i class="fas fa-cog"></i>
+                    <span>{{ establishment.name }}</span>
+                    <i class="fas fa-caret-down"></i>
+                </button>
+                <div class="navbar-dropdown-content">
+                    <a href="{% url 'owner_access_code_settings' %}"> <i class="fas fa-cogs"></i> Settings</a>
+                    <a href="{% url 'logout_owner' %}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="settings-container">
+            <section class="card">
+                <h2 class="card-header">Access Code Settings</h2>
+                <div class="settings-content">
+                    <div class="current-code-display">
+                        <p>Your Current Access Code:</p>
+                        <div class="code-box">{{ establishment.access_code }}</div>
+                    </div>
+                    
+                    <hr class="settings-divider">
+                    
+                    <form method="POST" class="modal-form">
+                        {% csrf_token %}
+                        <p class="form-instruction">Enter a new code below to update your login access code.</p>
+                        
+                        <div class="custom-form-group">
+                            <label for="{{ form.new_access_code.id_for_label }}">New Access Code:</label>
+                            {{ form.new_access_code }}
+                            {% if form.new_access_code.errors %}
+                                <div class="form-errors">
+                                    {% for error in form.new_access_code.errors %}
+                                        <span>{{ error }}</span>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <button type="submit" class="form-submit-btn">Update Access Code</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+    // Simple script for message fade out
+    window.addEventListener('DOMContentLoaded', () => {
+        const messages = document.querySelectorAll('.page-messages-list li');
+        messages.forEach(msg => {
+            setTimeout(() => {
+                if (msg) {
+                    msg.style.transition = 'opacity 0.5s ease';
+                    msg.style.opacity = '0';
+                }
+            }, 5000);
+            setTimeout(() => {
+                if (msg) msg.remove();
+            }, 5500);
+        });
+    });
+    </script>
+</body>
+</html>
+{% endblock %}

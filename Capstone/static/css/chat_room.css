@@ -1,0 +1,181 @@
+/* ========================================================= */
+/* 1. Global Chat Container and Header */
+/* ========================================================= */
+.chat-container {
+    /* Limit the width of the chat window for better readability */
+    max-width: 800px;
+    margin: 20px auto;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    height: 80vh; /* Set a specific height for the chat window */
+}
+
+.chat-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid #e0e0e0;
+    background-color: #f7f7f7;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+.chat-header h3 {
+    margin: 0;
+    color: #E9A420; /* Use your accent color */
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+/* ========================================================= */
+/* 2. Message Log Area */
+/* ========================================================= */
+.chat-messages {
+    flex-grow: 1; /* Para ma-fill ang natitirang space */
+    padding: 20px;
+    overflow-y: auto; /* Para magkaroon ng scrollbar ang messages */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: #fcfcfc;
+}
+
+/* Base style for a single message container (for alignment) */
+.message {
+    display: flex;
+    max-width: 85%;
+}
+
+/* Message Sent (Client's Messages) */
+.message.sent {
+    justify-content: flex-end; /* I-align sa kanan */
+    align-self: flex-end; /* Ihiwalay sa left-aligned messages */
+}
+
+/* Message Received (Owner's Messages) */
+.message.received {
+    justify-content: flex-start; /* I-align sa kaliwa */
+    align-self: flex-start;
+}
+
+/* ========================================================= */
+/* 3. Message Bubble Styles */
+/* ========================================================= */
+.message-bubble {
+    padding: 10px 15px;
+    border-radius: 18px;
+    max-width: 100%;
+    position: relative;
+    word-wrap: break-word; /* Ensure long words break */
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #333;
+}
+
+.message.sent .message-bubble {
+    /* Blue/Accent color for sent messages */
+    background-color: #E9A420; /* Your primary brand color */
+    color: #ffffff;
+    border-bottom-right-radius: 4px; /* Maliit na tip sa baba */
+}
+
+.message.received .message-bubble {
+    /* Light grey/White for received messages */
+    background-color: #f0f0f0;
+    color: #333;
+    border-bottom-left-radius: 4px; /* Maliit na tip sa baba */
+}
+
+.message-text {
+    margin: 0 0 5px 0; /* Space sa timestamp */
+}
+
+.message-timestamp {
+    display: block;
+    font-size: 0.75rem;
+    margin-top: 5px;
+    text-align: right;
+    /* Adjust color based on bubble background */
+    color: rgba(255, 255, 255, 0.8); /* Light color for sent */
+}
+
+.message.received .message-timestamp {
+    color: rgba(0, 0, 0, 0.5); /* Dark color for received */
+}
+
+
+/* ========================================================= */
+/* 4. Input Area (Form) */
+/* ========================================================= */
+.chat-input-form {
+    display: flex;
+    padding: 15px 20px;
+    border-top: 1px solid #e0e0e0;
+    background-color: #f7f7f7;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    gap: 10px;
+}
+
+#chat-message-input {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+#chat-message-input:focus {
+    border-color: #E9A420;
+}
+
+#chat-message-submit {
+    padding: 10px 20px;
+    background-color: #E9A420;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+#chat-message-submit:hover {
+    background-color: #d8941f; /* Slightly darker shade */
+}
+
+#chat-message-submit:active {
+    transform: scale(0.98);
+}
+
+/* ========================================================= */
+/* 5. Responsiveness for smaller screens */
+/* ========================================================= */
+@media (max-width: 600px) {
+    .chat-container {
+        margin: 0;
+        max-width: 100%;
+        height: 100vh; /* Full screen on mobile */
+        border-radius: 0;
+    }
+
+    .chat-messages {
+        padding: 15px 10px;
+    }
+
+    .chat-input-form {
+        padding: 10px;
+    }
+
+    #chat-message-input {
+        padding: 8px 12px;
+    }
+
+    #chat-message-submit {
+        padding: 8px 15px;
+    }
+}
